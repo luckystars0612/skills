@@ -59,22 +59,33 @@ Reply in the user's language.
   user has asked for the download, and say in the reply that it went out directly.
 - If the directory plainly belongs to a legitimate mirror or an unrelated organisation
   that misconfigured its own server, stop and ask before mirroring.
-- Several opendirs: one case folder each, collected in parallel.
+- Several opendirs: one folder each, collected in parallel.
 
-**Case folder**, outside any git repository so malware is never committed:
+**Where to save.** The user decides. `CASE` is the opengrab output folder:
+
+- **The user named a folder** (in this message or earlier in the conversation): use exactly
+  that path as `CASE`. Add no host, date or other subfolder, and never move it elsewhere,
+  not even for low disk space or because it is in a git repository: say so and let the
+  user choose. Create it if it is missing.
+- **No folder named**: `./opendir-HOST-PORT` in the current working directory. Do not
+  invent a central location. State the full path when the download starts.
+- Several opendirs into one named folder: opengrab needs one folder per host, so use
+  `NAMED/HOST-PORT/` for each and say so.
 
 ```bash
-CASE="${OPENDIR_CASES:-$HOME/opendir-cases}/HOST_PORT/YYYY-MM-DD"   # UTC date
-(umask 077; mkdir -p "$CASE"); echo "$CASE"
+CASE='/path/the/user/gave'
+(umask 077; mkdir -p "$CASE"); realpath "$CASE"
 ```
 
-Shell variables are usually lost between tool calls. Use the literal path printed here in
-every later command; do not rebuild it, or `$OPENDIR_CASES` gets ignored.
+Shell variables are usually lost between tool calls: use the literal path printed here in
+every later command. If it is inside a git repository, warn the user that it may contain
+malware and stolen data, and never `git add` it.
 
-Look for an existing `HOST_PORT/` first. An **unfinished** run: reuse that folder so it
-resumes. A **new visit** to a finished one: use a new date folder, because opengrab never
-re-fetches a completed file, so a file the operator changed would be missed even with
-`--refresh`.
+If `CASE` already holds a run for this host: unfinished, the same command resumes it.
+Finished, and the user wants a fresh look: opengrab never re-fetches a completed file, so a
+file the operator changed is missed even with `--refresh`. Ask where to put the new copy;
+if no folder was ever named, use `./opendir-HOST-PORT-YYYYMMDD`. If `CASE` belongs to
+another host (exit code 2), ask as well.
 
 ## 2. Collect
 

@@ -423,7 +423,8 @@ for every file.
 - An existing opengrab output folder
 
 **What it does**
-- Starts collecting at once, in one private case folder per host and date, resumes after
+- Starts collecting at once, in the folder the user names (default
+  `./opendir-HOST-PORT` in the working directory), resumes after
   outages, and decides on each large skipped file
 - Triages offline with `scripts/opendir_triage.py` (standard library only, reads files and
   never runs or extracts them): categories, disguised programs, archive contents, tool

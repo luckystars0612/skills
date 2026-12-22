@@ -35,7 +35,7 @@ The triage script also accepts such a folder (no journal, so no coverage data).
 | Host goes up and down | `--max-down 720` (minutes) |
 | Huge irrelevant subtree | `-x path/part/` (substring match, so be specific) |
 | Tor or SOCKS exit | `--proxy socks5://127.0.0.1:9050` |
-| Stops at once with "disk space left" | The default keeps 5 GB free: move the case folder, or lower `--min-free` if the user agrees |
+| Stops at once with "disk space left" | The default keeps 5 GB free: ask the user for another folder, or to agree to a lower `--min-free` |
 | Small disk | lower `-m` |
 
 `-x` and `-m` can be changed between runs; the tree is not listed again.
@@ -68,5 +68,5 @@ original and `path` for the local copy.
   is a compromised victim's machine and say so before pulling all of it.
 - **Host already gone**: say so. Passive archives (Wayback, existing urlscan results) may
   hold a listing; searching them reveals your interest to that service, so ask first.
-- **Changing content**: opengrab keeps finished files. Collect again into a new date
-  folder and compare the two `_meta/SHA256SUMS` with `diff`.
+- **Changing content**: opengrab keeps finished files. Collect again into a second
+  folder (location as in SKILL.md) and compare the two `_meta/SHA256SUMS` with `diff`.
