@@ -62,6 +62,7 @@ All testing is performed in **isolated virtual machines** owned by the researche
 | `smart-patch-ida` | Patch binary code in IDA Pro from natural language |
 | `smart-patch-binja` | Patch binary code in Binary Ninja from natural language |
 | `modify` | Modify binary behavior from natural-language description |
+| `llm-key-balance` | Check remaining balance/credit of a DeepSeek or compatible-vendor API key |
 
 ### Detection Engineering
 | Skill | Purpose |

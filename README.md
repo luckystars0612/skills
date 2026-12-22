@@ -87,6 +87,7 @@ only started explicitly.
 | [smart-patch-ida](smart-patch-ida/) | Patch binary code in IDA Pro from natural language |
 | [smart-patch-binja](smart-patch-binja/) | Patch binary code in Binary Ninja from natural language |
 | [modify](modify/) | Modify binary behavior from a description: explore, plan, patch, save |
+| [llm-key-balance](llm-key-balance/) | Check remaining balance of an LLM API key: DeepSeek, OpenRouter, Moonshot/Kimi, SiliconFlow, New API/One API relay gateways |
 
 ### Detection engineering
 
