@@ -31,11 +31,13 @@ $ErrorActionPreference = 'Stop'
 $RepoDir = $PSScriptRoot
 if ($env:CLAUDE_HOME) { $ClaudeHome = $env:CLAUDE_HOME }
 else { $ClaudeHome = Join-Path $HOME '.claude' }
+if ($env:HOST_NAME) { $HostName = $env:HOST_NAME }   # set by install-qwen.ps1
+else { $HostName = 'Claude Code' }
 $SkillsDst = Join-Path $ClaudeHome 'skills'
 $CmdsDst   = Join-Path $ClaudeHome 'commands'
 
 Write-Host "Repo:        $RepoDir"
-Write-Host "Claude home: $ClaudeHome"
+Write-Host "$HostName home: $ClaudeHome"
 if ($DryRun) { Write-Host "(dry run - no changes made)" }
 
 function Ensure-Dir($p) {
@@ -83,4 +85,4 @@ foreach ($d in $skillDirs) {
 
 Write-Host ""
 Write-Host "Done. Installed $($skillDirs.Count) skill(s)."
-Write-Host "Start a new Claude Code session (or restart) to pick them up."
+Write-Host "Start a new $HostName session (or restart) to pick them up."

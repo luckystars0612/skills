@@ -16,6 +16,7 @@ set -eu
 
 REPO_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 CLAUDE_HOME=${CLAUDE_HOME:-$HOME/.claude}
+HOST_NAME=${HOST_NAME:-Claude Code}   # set by install-qwen.sh
 SKILLS_DST="$CLAUDE_HOME/skills"
 CMDS_DST="$CLAUDE_HOME/commands"
 
@@ -26,7 +27,7 @@ log() { printf '%s\n' "$*"; }
 run() { if [ "$DRY" -eq 1 ]; then log "  [dry-run] $*"; else "$@"; fi; }
 
 log "Repo:        $REPO_DIR"
-log "Claude home: $CLAUDE_HOME"
+log "$HOST_NAME home: $CLAUDE_HOME"
 [ "$DRY" -eq 1 ] && log "(dry run - no changes made)"
 
 run mkdir -p "$SKILLS_DST" "$CMDS_DST"
@@ -60,4 +61,4 @@ done
 
 log ""
 log "Done. Installed $count skill(s)."
-log "Start a new Claude Code session (or restart) to pick them up."
+log "Start a new $HOST_NAME session (or restart) to pick them up."

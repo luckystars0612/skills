@@ -52,6 +52,7 @@ All testing is performed in **isolated virtual machines** owned by the researche
 |---|---|
 | `malware-analysis` | Windows PE malware: kill chain, IOCs, MITRE ATT&CK mapping |
 | `linux-malware` | ELF malware: packing, persistence, C2, rootkits, Go/Rust/Mirai |
+| `opendir-hunt` | Collect exposed open directories with opengrab, triage, IOCs, investigation report |
 
 ### Tooling and Automation
 | Skill | Purpose |
@@ -97,5 +98,6 @@ Then add rule 9 to each project's CLAUDE.md and restart Claude Code.
 | Script | Purpose |
 |---|---|
 | `install.ps1` / `install.sh` | Install all skills into Claude Code |
+| `install-qwen.ps1` / `install-qwen.sh` | Install all skills into Qwen Code |
 | `install-hooks.ps1` / `install-hooks.sh` | Install context persistence hooks |
 | `install-mcode.ps1` / `install-mcode.sh` | Install mcode tooling |

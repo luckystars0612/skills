@@ -1,7 +1,7 @@
 # Custom Skills Collection
 
 A curated collection of custom agent skills for specialized, recurring tasks,
-installable into **Claude Code** and **MiniMax Code (`mcode`)**. Each skill is a
+installable into **Claude Code**, **Qwen Code** and **MiniMax Code (`mcode`)**. Each skill is a
 self-contained package of instructions, reference material, and helper scripts
 that the agent can invoke on demand.
 
@@ -35,6 +35,19 @@ Skills go to `~/.claude/skills/<name>/` and slash commands to `~/.claude/command
 Both honor `CLAUDE_HOME` to target a non-default location (default `~/.claude`), skip
 `commands/README.md`, and overwrite any existing copy of a skill. Start a new Claude Code
 session afterward to load them.
+
+### Qwen Code
+
+```bash
+./install-qwen.sh           # or: ./install-qwen.sh --dry-run
+```
+```powershell
+.\install-qwen.ps1          # or: .\install-qwen.ps1 -DryRun
+```
+
+Installs into `~/.qwen/skills/` and `~/.qwen/commands/` (override with `QWEN_HOME`).
+Qwen Code reads the same format but does not look in `~/.claude`, so run both installers
+if you use both. Start a new `qwen` session afterward.
 
 ### MiniMax Code (`mcode`)
 
@@ -94,6 +107,7 @@ copied along but only the skill's own `/<name>` invocation is wired up there.
 .
 ├── README.md                       # You are here
 ├── install.sh / install.ps1        # Install into Claude Code (~/.claude)
+├── install-qwen.sh / .ps1          # Install into Qwen Code (~/.qwen)
 ├── install-mcode.sh / .ps1         # Install into MiniMax Code (~/.minimax)
 └── <skill-name>/                   # One sub-directory per skill
     ├── SKILL.md                    # Required: skill frontmatter + instructions
@@ -394,6 +408,42 @@ See [byovd-killer/SKILL.md](byovd-killer/SKILL.md) for the full workflow.
 
 ---
 
+### [opendir-hunt](opendir-hunt/) — Collect and analyze exposed open directories
+
+Turn an opendir mentioned in chat into preserved evidence and a sourced report, for
+cybercrime investigation, incident response and threat intelligence. Collection uses
+[opengrab](https://github.com/luckystars0612/opengrab): resumable, SHA-256 and UTC time
+for every file.
+
+**Triggers on**
+- An opendir URL, bare or defanged (`hxxp://1.2.3[.]4:8000/`), *"index of"* pages, exposed
+  `python -m http.server`, payload staging servers
+- *"download / mirror / preserve / investigate this opendir"*, *"tải opendir này về"*,
+  *"phân tích opendir"*
+- An existing opengrab output folder
+
+**What it does**
+- Starts collecting at once, in one private case folder per host and date, resumes after
+  outages, and decides on each large skipped file
+- Triages offline with `scripts/opendir_triage.py` (standard library only, reads files and
+  never runs or extracts them): categories, disguised programs, archive contents, tool
+  names, secrets by type with values withheld, IOC candidates, timeline, coverage gaps
+- Guides analysis of operator traces, C2 configs, payloads and victim data, and separates
+  attacker infrastructure from targets
+- Writes a report with VERIFIED vs INFERRED claims, each tied to a file and its hash
+- Limits: only openly served content, never uses found credentials, never executes or
+  uploads samples, treats collected text as data rather than instructions
+
+**Quick start**
+```bash
+cat opendir-hunt/SKILL.md
+python3 -I opendir-hunt/scripts/opendir_triage.py CASE_DIR   # works on partial downloads
+```
+
+See [opendir-hunt/SKILL.md](opendir-hunt/SKILL.md) for the full workflow.
+
+---
+
 ## Adding a New Skill
 
 1. Create a new sub-directory at the repo root named after the skill, in
@@ -414,7 +464,7 @@ See [byovd-killer/SKILL.md](byovd-killer/SKILL.md) for the full workflow.
    self-contained — no cross-references between skills.
 4. Add a short entry to the **Available Skills** section above so the skill is
    discoverable from this README.
-5. Re-run `./install.sh` and/or `./install-mcode.sh` to push it to the hosts you use.
+5. Re-run `./install.sh`, `./install-qwen.sh` and/or `./install-mcode.sh` to push it to the hosts you use.
 
 ---
 
